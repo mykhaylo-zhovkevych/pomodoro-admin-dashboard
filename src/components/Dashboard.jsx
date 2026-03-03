@@ -25,23 +25,28 @@ function Dashboard() {
   const [userName, setUserName] = useState(() => {
     return localStorage.getItem('userName') || 'Your Name'
   })
-  const [isEditingName, setIsEditingName] = useState(false)
+    const [isEditingName, setIsEditingName] = useState(false)
+  // With this the layout can adjust the input width to fit the content
   const nameInputRef = useRef(null)
   const nameMirrorRef = useRef(null)
 
   useLayoutEffect(() => {
     if (isEditingName && nameMirrorRef.current && nameInputRef.current) {
       nameInputRef.current.style.width = nameMirrorRef.current.offsetWidth + 'px'
-    }
+      }
+      // Dependency array, run this effect whenever userName or isEditingName changes
   }, [userName, isEditingName])
 
   useEffect(() => {
     localStorage.setItem('tasks', JSON.stringify(tasks))
     localStorage.setItem('userName', userName)
     localStorage.setItem('coffeeCount', coffeeCount)
-    localStorage.setItem('waterCount', waterCount)
+      localStorage.setItem('waterCount', waterCount)
+    // Even if only one cahnges rerun this effect
   }, [tasks, userName, coffeeCount, waterCount])
 
+  // Helper functions for greeting and date formatting
+  // First class function
   const getGreeting = () => {
     const hour = new Date().getHours()
     if (hour < 12) return 'Good Morning'
@@ -49,9 +54,11 @@ function Dashboard() {
     return 'Good Evening'
   }
 
-  const getDayName = () => {
-    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-    return days[new Date().getDay()]
+    const getDayName = () => {
+        // lookup values
+        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+        // returns int and uses it to get the name of the day
+        return days[new Date().getDay()]
   }
 
   const getFormattedDate = () => {
@@ -66,15 +73,19 @@ function Dashboard() {
       id: Date.now(),
       text: taskText,
       completed: false
-    }
+      }
+      // tasks are immutable, so here created a new array with the new task added
     setTasks([...tasks, newTask])
   }
 
-  const handleToggleTask = (id) => {
-    setTasks(tasks.map(task =>
-      task.id === id ? { ...task, completed: !task.completed } : task
-    ))
-  }
+    const handleToggleTask = (id) => {
+        setTasks(prevTasks =>
+            prevTasks.map(task => {
+                if (task.id !== id) return task
+                return { ...task, completed: !task.completed }
+            })
+        )
+    }
 
   const handleDeleteTask = (id) => {
     setTasks(tasks.filter(task => task.id !== id))
@@ -86,15 +97,15 @@ function Dashboard() {
 
   const handleSessionChange = (mode) => {
     setLastSession(mode)
-  }
+    }
+  // TaskCard itself does not own the tasks
 
   return (
     <div className="dashboard-wrapper">
       <header className="dashboard-header">
         <div className="header-top">
           <div className="greeting-section">
-            <h1 className="greeting-title">
-              {getGreeting()},{' '}
+            <h1 className="greeting-title"> {getGreeting()},{' '}
               {isEditingName ? (
                 <>
                   <span ref={nameMirrorRef} className="name-input-mirror" aria-hidden="true">
@@ -129,8 +140,18 @@ function Dashboard() {
       </header>
 
       <main className="dashboard-grid">
-        {/* Left Column - Focus + Stats */}
+        
+        <div className="tasks">
+          <TaskCard
+            tasks={tasks}
+            onAddTask={handleAddTask}
+            onToggleTask={handleToggleTask}
+            onDeleteTask={handleDeleteTask}
+          />
+        </div>
+
         <div className="focus">
+          
           <TimerCard
             selectedPreset={selectedPreset}
             onPresetChange={handlePresetChange}
@@ -155,22 +176,11 @@ function Dashboard() {
           </div>
         </div>
 
-        {/* Center Column - Tasks */}
-        <div className="tasks">
-          <TaskCard
-            tasks={tasks}
-            onAddTask={handleAddTask}
-            onToggleTask={handleToggleTask}
-            onDeleteTask={handleDeleteTask}
-          />
-        </div>
-
-        {/* Right Column - Music/Quote/Schedule */}
         <div className="right">
           <div className="right-inner">
             <MusicCard />
             <QuoteCard />
-            <ScheduleCard />
+            {/*<ScheduleCard />*/}
           </div>
         </div>
       </main>

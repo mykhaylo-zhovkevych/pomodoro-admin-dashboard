@@ -1,6 +1,11 @@
 import React, { useState } from 'react'
 import TaskItem from './TaskItem'
 
+//function TaskCard(props) {
+//    props.tasks
+//    props.onAddTask
+//}
+// Destructuring props for cleaner code
 function TaskCard({ tasks, onAddTask, onToggleTask, onDeleteTask }) {
   const [inputValue, setInputValue] = useState('')
 

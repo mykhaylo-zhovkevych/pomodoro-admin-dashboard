@@ -7,6 +7,7 @@ const PRESETS = {
 }
 
 function TimerCard({ selectedPreset, onPresetChange, onSessionChange }) {
+
   const [currentMode, setCurrentMode] = useState('focus')
   const [focusDuration, setFocusDuration] = useState(PRESETS.short.focus)
   const [breakDuration, setBreakDuration] = useState(PRESETS.short.break)
@@ -31,7 +32,8 @@ function TimerCard({ selectedPreset, onPresetChange, onSessionChange }) {
     }
   }, [remainingTime, isRunning, currentMode])
 
-  useEffect(() => {
+    useEffect(() => {
+    // State might me stale so it uses the functional update form
     if (!isRunning) return
 
     const interval = setInterval(() => {

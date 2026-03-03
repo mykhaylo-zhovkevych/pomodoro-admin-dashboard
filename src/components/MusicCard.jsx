@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react'
 
+// Only one time is created 
 const TRACKS = [
   { name: 'Lofi Chill Music', artist: 'Chill Vibes',    url: '/fassounds-good-night-lofi-cozy-chill-music-160166.mp3' },
   { name: 'Ambient Sounds',   artist: 'Autumn Ambient', url: '/soundreality-autumn-ambient-420193.mp3' },
@@ -9,6 +10,7 @@ function MusicCard() {
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0)
 
+  // useRef for the Audio object
   const audioRef = useRef(null)
 
   const stopAll = () => {
@@ -19,10 +21,12 @@ function MusicCard() {
     }
   }
 
-  const playTrack = (track) => {
+    const playTrack = (track) => {
+    // Returns a HTMLAudioElement
     const audio = new Audio(track.url)
     audio.loop = true
-    audio.play().catch(() => {})
+        audio.play().catch(() => { })
+    // The object gets stored in the ref
     audioRef.current = audio
   }
 

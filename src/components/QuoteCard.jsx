@@ -42,12 +42,14 @@ const QUOTES = [
 function getRandomQuote(currentIndex) {
   let idx
   do {
-    idx = Math.floor(Math.random() * QUOTES.length)
+      idx = Math.floor(Math.random() * QUOTES.length)
+    // While true repeat
   } while (idx === currentIndex)
   return idx
 }
 
 function QuoteCard() {
+  // React best practice is to use lazy initialization when the initial value is calculated
   const [quoteIndex, setQuoteIndex] = useState(() => Math.floor(Math.random() * QUOTES.length))
 
   const handleRefresh = () => {
